@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deep Design 1 — Poster</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=JetBrains+Mono:wght@400;600&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --midnight: #1A1A2E;
+    --ocean:    #16213E;
+    --slate:    #0F3460;
+    --coral:    #E94560;
+    --ivory:    #F5F5F5;
+    --ash:      #9E9E9E;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--midnight);
+    color: var(--ivory);
+    width: 900px;
+    margin: 0 auto;
+    padding: 48px 56px 64px;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    border-bottom: 2px solid var(--coral);
+    padding-bottom: 28px;
+    margin-bottom: 36px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .logo-block .eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--coral);
+    margin-bottom: 8px;
+  }
+
+  .logo-block h1 {
+    font-size: 64px;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -2px;
+  }
+
+  .logo-block h1 span { color: var(--coral); }
+
+  .tagline {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--ash);
+    max-width: 220px;
+    text-align: right;
+    line-height: 1.5;
+  }
+
+  /* ── HERO STATEMENT ── */
+  .hero {
+    background: linear-gradient(135deg, var(--ocean) 0%, var(--slate) 100%);
+    border: 1px solid rgba(233,69,96,0.3);
+    border-radius: 12px;
+    padding: 32px 36px;
+    margin-bottom: 36px;
+  }
+
+  .hero p {
+    font-size: 19px;
+    font-weight: 300;
+    line-height: 1.65;
+    color: var(--ivory);
+  }
+
+  .hero p strong {
+    font-weight: 700;
+    color: var(--coral);
+  }
+
+  /* ── TWO-COLUMN GRID ── */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+  }
+
+  .card {
+    background: var(--ocean);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 10px;
+    padding: 24px 26px;
+  }
+
+  .card-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--coral);
+    margin-bottom: 14px;
+  }
+
+  .card h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--ivory);
+  }
+
+  .card p, .card li {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--ash);
+  }
+
+  .card ul { list-style: none; }
+  .card ul li { padding: 3px 0; }
+  .card ul li::before { content: "→ "; color: var(--coral); font-weight: 600; }
+
+  /* ── PIPELINE DIAGRAM ── */
+  .pipeline {
+    background: var(--ocean);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 10px;
+    padding: 28px 32px;
+    margin-bottom: 20px;
+  }
+
+  .pipeline .card-label { margin-bottom: 20px; }
+
+  .pipeline-flow {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    overflow: hidden;
+  }
+
+  .pipe-box {
+    flex: 1;
+    background: var(--slate);
+    border-radius: 8px;
+    padding: 14px 12px;
+    text-align: center;
+    position: relative;
+  }
+
+  .pipe-box .pipe-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ivory);
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+  }
+
+  .pipe-box .pipe-sub {
+    font-size: 10px;
+    color: var(--ash);
+    line-height: 1.4;
+  }
+
+  .pipe-arrow {
+    font-size: 20px;
+    color: var(--coral);
+    padding: 0 8px;
+    flex-shrink: 0;
+  }
+
+  /* ── PALETTE SECTION ── */
+  .palette-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+  }
+
+  .swatch {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .swatch-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .swatch-name {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ivory);
+  }
+
+  .swatch-hex {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--ash);
+  }
+
+  /* ── METRICS ── */
+  .metrics-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .metric {
+    background: var(--slate);
+    border-radius: 10px;
+    padding: 20px 16px;
+    text-align: center;
+  }
+
+  .metric-value {
+    font-size: 34px;
+    font-weight: 900;
+    color: var(--coral);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .metric-label {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--ash);
+    letter-spacing: 0.05em;
+    line-height: 1.3;
+  }
+
+  /* ── CODE SNIPPET ── */
+  .code-block {
+    background: #0d1117;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px;
+    padding: 18px 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    line-height: 1.7;
+    color: #cdd9e5;
+    margin-top: 10px;
+    overflow: hidden;
+  }
+
+  .code-block .kw  { color: #f47067; }
+  .code-block .fn  { color: #dcbdfb; }
+  .code-block .str { color: #96d0ff; }
+  .code-block .cm  { color: #636e7b; }
+  .code-block .num { color: #6cb6ff; }
+
+  /* ── ROADMAP ── */
+  .roadmap {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .rm-item {
+    background: var(--slate);
+    border-radius: 8px;
+    padding: 14px 12px;
+    text-align: center;
+  }
+
+  .rm-id {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--coral);
+    margin-bottom: 6px;
+  }
+
+  .rm-label {
+    font-size: 11px;
+    color: var(--ash);
+    line-height: 1.4;
+  }
+
+  .rm-item.active { background: rgba(233,69,96,0.15); border: 1px solid rgba(233,69,96,0.4); }
+  .rm-item.active .rm-label { color: var(--ivory); }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    margin-top: 36px;
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer .footer-left {
+    font-size: 12px;
+    color: var(--ash);
+  }
+
+  footer .footer-right {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--coral);
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    body { padding: 24px 32px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo-block">
+    <div class="eyebrow">Benchmark Framework</div>
+    <h1>Deep<span>&thinsp;Design</span><span style="color:var(--ash);font-weight:300">&thinsp;1</span></h1>
+  </div>
+  <div class="tagline">Deterministic evaluation of AI agents on design-critical tasks</div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <p>Most AI benchmarks rely on <strong>LLM-as-judge scoring</strong> — subjective, expensive, and hard to reproduce. Deep Design 1 scores every task with <strong>math, not opinion</strong>: objective formulas, ground-truth sets, and standard IR metrics ensure results are <strong>fully deterministic and reproducible</strong>.</p>
+</div>
+
+<!-- METRICS ROW -->
+<div class="metrics-row">
+  <div class="metric">
+    <div class="metric-value">4.5:1</div>
+    <div class="metric-label">WCAG AA contrast threshold</div>
+  </div>
+  <div class="metric">
+    <div class="metric-value">12</div>
+    <div class="metric-label">valid pairs in the ground-truth set</div>
+  </div>
+  <div class="metric">
+    <div class="metric-value">F1</div>
+    <div class="metric-label">scoring metric — must reach 1.0 to pass</div>
+  </div>
+  <div class="metric">
+    <div class="metric-value">0</div>
+    <div class="metric-label">LLM judges used in evaluation</div>
+  </div>
+</div>
+
+<!-- PIPELINE -->
+<div class="pipeline">
+  <div class="card-label">Evaluation Pipeline</div>
+  <div class="pipeline-flow">
+    <div class="pipe-box">
+      <div class="pipe-title">Task</div>
+      <div class="pipe-sub">Generates prompt + ground truth</div>
+    </div>
+    <div class="pipe-arrow">→</div>
+    <div class="pipe-box">
+      <div class="pipe-title">Agent</div>
+      <div class="pipe-sub">Claude API or stub backend</div>
+    </div>
+    <div class="pipe-arrow">→</div>
+    <div class="pipe-box">
+      <div class="pipe-title">Evaluator</div>
+      <div class="pipe-sub">Calls agent, collects output</div>
+    </div>
+    <div class="pipe-arrow">→</div>
+    <div class="pipe-box">
+      <div class="pipe-title">Scorer</div>
+      <div class="pipe-sub">Precision / Recall / F1</div>
+    </div>
+    <div class="pipe-arrow">→</div>
+    <div class="pipe-box">
+      <div class="pipe-title">Results</div>
+      <div class="pipe-sub">JSON report with full metrics</div>
+    </div>
+  </div>
+</div>
+
+<!-- TWO COLUMN -->
+<div class="grid-2">
+
+  <!-- DD-001 TASK -->
+  <div class="card">
+    <div class="card-label">DD-001 — Active Task</div>
+    <h3>WCAG Contrast Audit</h3>
+    <p style="margin-bottom:14px;">Given a 6-color brand palette, identify every pair that meets WCAG 2.1 Level AA (contrast ≥ 4.5:1). Scored using the official W3C relative luminance formula.</p>
+    <div class="palette-row">
+      <div class="swatch">
+        <div class="swatch-dot" style="background:#1A1A2E; border: 1px solid #333;"></div>
+        <span class="swatch-name">Midnight</span>
+        <span class="swatch-hex">#1A1A2E</span>
+      </div>
+      <div class="swatch">
+        <div class="swatch-dot" style="background:#16213E; border: 1px solid #333;"></div>
+        <span class="swatch-name">Ocean</span>
+        <span class="swatch-hex">#16213E</span>
+      </div>
+      <div class="swatch">
+        <div class="swatch-dot" style="background:#0F3460; border: 1px solid #333;"></div>
+        <span class="swatch-name">Slate</span>
+        <span class="swatch-hex">#0F3460</span>
+      </div>
+      <div class="swatch">
+        <div class="swatch-dot" style="background:#E94560;"></div>
+        <span class="swatch-name">Coral</span>
+        <span class="swatch-hex">#E94560</span>
+      </div>
+      <div class="swatch">
+        <div class="swatch-dot" style="background:#F5F5F5; border: 1px solid #444;"></div>
+        <span class="swatch-name">Ivory</span>
+        <span class="swatch-hex">#F5F5F5</span>
+      </div>
+      <div class="swatch">
+        <div class="swatch-dot" style="background:#9E9E9E;"></div>
+        <span class="swatch-name">Ash</span>
+        <span class="swatch-hex">#9E9E9E</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- DESIGN PRINCIPLES -->
+  <div class="card">
+    <div class="card-label">Design Principles</div>
+    <h3>Built for Reproducibility</h3>
+    <ul>
+      <li>No LLM-as-judge — math determines the score</li>
+      <li>Abstract <code style="font-family:monospace;font-size:11px;color:var(--coral)">Task</code> interface makes adding new tasks simple</li>
+      <li>Pluggable agents — swap Claude for any backend</li>
+      <li>Strict pass threshold: F1 must be exactly 1.0</li>
+      <li>JSON output — easy to diff, chart, and archive</li>
+      <li>Offline mode via stub agent (no API key needed)</li>
+    </ul>
+  </div>
+
+</div>
+
+<!-- CODE + ARCH -->
+<div class="grid-2">
+
+  <!-- EXTENDING -->
+  <div class="card">
+    <div class="card-label">Extending the Framework</div>
+    <h3>Add a Task in ~20 Lines</h3>
+    <div class="code-block"><span class="kw">class</span> <span class="fn">MyDesignTask</span>(Task):
+    task_id     = <span class="str">"DD-002"</span>
+    description = <span class="str">"Brand voice check"</span>
+    category    = <span class="str">"copywriting"</span>
+
+    <span class="kw">def</span> <span class="fn">prompt</span>(<span class="kw">self</span>) -> <span class="fn">str</span>:
+        <span class="kw">return</span> <span class="str">"Evaluate these headlines..."</span>
+
+    <span class="kw">def</span> <span class="fn">evaluate</span>(<span class="kw">self</span>, output) -> TaskResult:
+        score = <span class="cm"># deterministic math here</span>
+        <span class="kw">return</span> <span class="fn">TaskResult</span>(
+            task_id=<span class="kw">self</span>.task_id,
+            passed=score == <span class="num">1.0</span>,
+            score=score
+        )</div>
+  </div>
+
+  <!-- ROADMAP -->
+  <div class="card">
+    <div class="card-label">Roadmap</div>
+    <h3>Planned Task Suite</h3>
+    <div class="roadmap">
+      <div class="rm-item active">
+        <div class="rm-id">DD-001</div>
+        <div class="rm-label">WCAG Contrast Audit</div>
+      </div>
+      <div class="rm-item">
+        <div class="rm-id">DD-002</div>
+        <div class="rm-label">Layout Hierarchy</div>
+      </div>
+      <div class="rm-item">
+        <div class="rm-id">DD-003</div>
+        <div class="rm-label">Brand Voice</div>
+      </div>
+      <div class="rm-item">
+        <div class="rm-id">DD-004</div>
+        <div class="rm-label">Typography Scale</div>
+      </div>
+      <div class="rm-item">
+        <div class="rm-id">DD-005</div>
+        <div class="rm-label">Copywriting Clarity</div>
+      </div>
+    </div>
+    <p style="margin-top:14px; font-size:12px; color:var(--ash);">Highlighted = currently active. Each future task will follow the same deterministic scoring contract.</p>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">
+    <strong style="color:var(--ivory)">python run_benchmark.py</strong>&ensp;·&ensp;
+    Results saved to <code style="font-family:monospace">results/{agent}_{timestamp}.json</code>&ensp;·&ensp;
+    MIT License
+  </div>
+  <div class="footer-right">github.com / Deep-Design-1</div>
+</footer>
+
+</body>
+</html>
